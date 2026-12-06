@@ -73,3 +73,18 @@ class TestValidateConfig:
     def test_config_none_fails(self):
         with pytest.raises(ConfigError, match="dict"):
             validate_config(None)
+
+    def test_stats_metrics_empty_list_fails(self, cfg):
+        cfg["stats"] = {"metrics": []}
+        with pytest.raises(ConfigError, match="stats.metrics"):
+            validate_config(cfg)
+
+    def test_stats_metrics_not_list_fails(self, cfg):
+        cfg["stats"] = {"metrics": "commits"}
+        with pytest.raises(ConfigError, match="stats.metrics"):
+            validate_config(cfg)
+
+    def test_stats_not_dict_fails(self, cfg):
+        cfg["stats"] = []
+        with pytest.raises(ConfigError, match="stats"):
+            validate_config(cfg)

@@ -73,6 +73,15 @@ def validate_config(config: dict) -> dict:
                 f"theme.{key} must be a valid hex color (e.g. #00d4ff), got '{value}'."
             )
 
+    # stats — optional, validate if present
+    stats = config.get("stats", {})
+    if not isinstance(stats, dict):
+        raise ConfigError("'stats' must be a mapping.")
+    if "metrics" in stats:
+        metrics = stats["metrics"]
+        if not isinstance(metrics, list) or not metrics:
+            raise ConfigError("'stats.metrics' must be a non-empty list.")
+
     # Apply theme defaults
     config["theme"] = resolve_theme(user_theme)
 
