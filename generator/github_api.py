@@ -111,10 +111,8 @@ class GitHubAPI:
         repos = user["repositories"]
 
         total_stars = sum(n["stargazerCount"] for n in repos["nodes"])
-        total_commits = (
-            contrib["totalCommitContributions"]
-            + contrib["restrictedContributionsCount"]
-        )
+        # restrictedContributionsCount mixes private issues/PRs/reviews; not commits only
+        total_commits = contrib["totalCommitContributions"]
 
         return {
             "commits": total_commits,
