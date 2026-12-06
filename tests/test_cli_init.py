@@ -133,3 +133,45 @@ class TestConfigValidation:
         assert validated["username"] == "testuser"
         assert validated["theme"]["void"] == "#080c14"
         assert validated["stats"]["metrics"] == ["commits", "stars", "prs"]
+
+
+class TestRunInitEditPreservesConfig:
+    """run_init in Edit mode without advanced options keeps the existing config."""
+
+    def _run(self, monkeypatch, tmp_path, action):
+        import shutil
+        from unittest import mock
+        from generator import cli_init
+
+        path = tmp_path / "config.yml"
+        shutil.copy(os.path.normpath(_CONFIG_PATH), path)
+        with open(path) as f:
+            original = yaml.safe_load(f)
+
+        prompts = mock.MagicMock()
+        prompts.select.return_value.execute.return_value = action
+        prompts.confirm.return_value.execute.return_value = False
+        monkeypatch.setattr(cli_init, "inquirer", prompts)
+        monkeypatch.setattr(cli_init, "_CONFIG_PATH", str(path))
+        monkeypatch.setattr(cli_init, "_prompt_essential", lambda d: {
+            "username": original["username"],
+            "name": original["profile"]["name"],
+            "tagline": "Nova frase",
+        })
+        monkeypatch.setattr(cli_init, "_prompt_galaxy_arms", lambda d: original["galaxy_arms"])
+
+        cli_init.run_init()
+        with open(path) as f:
+            return original, yaml.safe_load(f)
+
+    def test_edit_only_changes_tagline(self, monkeypatch, tmp_path):
+        original, saved = self._run(monkeypatch, tmp_path, "edit")
+        expected = copy.deepcopy(original)
+        expected["profile"]["tagline"] = "Nova frase"
+        assert saved == expected
+
+    def test_overwrite_starts_from_scratch(self, monkeypatch, tmp_path):
+        original, saved = self._run(monkeypatch, tmp_path, "overwrite")
+        assert "projects" not in saved
+        assert "social" not in saved
+        assert set(saved["profile"]) == {"name", "tagline"}

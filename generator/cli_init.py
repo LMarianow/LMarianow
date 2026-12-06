@@ -31,6 +31,7 @@ def run_init():
 
     existing = _detect_existing_config()
     defaults = {}
+    action = None
 
     if existing is not None:
         action, defaults = _handle_existing_config(existing)
@@ -49,6 +50,10 @@ def run_init():
     advanced = _prompt_advanced(defaults) if configure_advanced else {}
 
     config = _build_config(essential, arms, advanced)
+    if action == "edit" and not configure_advanced:
+        # Keep everything the user was not asked about; only basic fields and arms change.
+        profile = {**defaults.get("profile", {}), **config["profile"]}
+        config = {**defaults, **config, "profile": profile}
     path = _save_config(config)
 
     # Validate
