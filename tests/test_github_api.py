@@ -1,10 +1,29 @@
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock, patch
 
 import pytest
 
 from generator.github_api import GitHubAPI
 
 
+def test_graphql_commits_ignore_restricted_contributions():
+    resp = MagicMock()
+    resp.json.return_value = {
+        "data": {
+            "user": {
+                "contributionsCollection": {
+                    "totalCommitContributions": 2,
+                    "restrictedContributionsCount": 3,
+                },
+                "repositories": {"totalCount": 1, "nodes": [{"stargazerCount": 0}],
+                                 "pageInfo": {"hasNextPage": False, "endCursor": None}},
+                "pullRequests": {"totalCount": 0},
+                "issues": {"totalCount": 0},
+            }
+        }
+    }
+    with patch.object(GitHubAPI, "_request", return_value=resp):
+        stats = GitHubAPI("octo", token="t").fetch_stats()
+    assert stats["commits"] == 2
 @pytest.mark.parametrize(("first_repo_stars", "expected_stars"), [(0, 7), (3, 10)])
 def test_stars_include_repositories_after_first_page(monkeypatch, first_repo_stars, expected_stars):
     api = GitHubAPI("galaxy-dev", token="test-token")

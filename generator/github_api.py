@@ -121,10 +121,8 @@ class GitHubAPI:
             cursor = repos["pageInfo"]["endCursor"]
 
         contrib = user["contributionsCollection"]
-        total_commits = (
-            contrib["totalCommitContributions"]
-            + contrib["restrictedContributionsCount"]
-        )
+        # restrictedContributionsCount mixes private issues/PRs/reviews; not commits only
+        total_commits = contrib["totalCommitContributions"]
 
         return {
             "commits": total_commits,
