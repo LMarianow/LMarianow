@@ -3,6 +3,7 @@
 from generator.utils import wrap_text, deterministic_random, esc, resolve_arm_colors
 
 WIDTH, HEIGHT = 850, 220
+COLS, ROW_H = 3, 160  # até 6 cartões: linhas de 3, cada linha extra soma ROW_H à altura
 
 
 def _build_defs(n, card_width, gap, card_colors, theme):
@@ -42,9 +43,10 @@ def _build_defs(n, card_width, gap, card_colors, theme):
       <stop offset="100%" stop-color="{card_colors[-1]}" stop-opacity="0.4"/>
     </linearGradient>''')
 
-    # Clip paths per card
+    # Clip paths per card (x pela coluna; a linha vem do translate do grupo do cartão)
+    cols = min(n, COLS)
     for i in range(n):
-        card_x = gap + i * (card_width + gap)
+        card_x = gap + (i % cols) * (card_width + gap)
         defs_parts.append(f'''    <clipPath id="card-clip-{i}">
       <rect x="{card_x}" y="55" width="{card_width}" height="140" rx="8" ry="8"/>
     </clipPath>''')
@@ -305,7 +307,10 @@ def render(projects: list, galaxy_arms: list, theme: dict) -> str:
     """
     all_arm_colors = resolve_arm_colors(galaxy_arms, theme)
 
-    n = min(len(projects), 3)
+    n = min(len(projects), 2 * COLS)
+    cols = min(n, COLS)
+    rows = -(-n // cols) if n else 1
+    height = HEIGHT + (rows - 1) * ROW_H
 
     if n == 0:
         # No projects — render an empty card
@@ -321,8 +326,8 @@ def render(projects: list, galaxy_arms: list, theme: dict) -> str:
         card_width = 340
     else:
         card_width = 240
-    total_cards_width = card_width * n
-    gap = (WIDTH - total_cards_width) / (n + 1)
+    total_cards_width = card_width * cols
+    gap = (WIDTH - total_cards_width) / (cols + 1)
 
     # Resolve arm indices and colors per card
     card_arms = []
@@ -339,22 +344,26 @@ def render(projects: list, galaxy_arms: list, theme: dict) -> str:
 
     # ── Layer 1: Background rect ──
     bg = (
-        f'  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" '
+        f'  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" '
         f'rx="12" ry="12" fill="{theme["nebula"]}" '
         f'stroke="{theme["star_dust"]}" stroke-width="1"/>'
     )
 
     # ── Layer 2: Star field (25 particles) ──
-    stars_str = _build_starfield(n, WIDTH, HEIGHT, card_colors, theme)
+    stars_str = _build_starfield(n, WIDTH, height, card_colors, theme)
 
     # ── Layer 3: Faint grid overlay ──
-    grid_str = _build_grid_overlay(WIDTH, HEIGHT, theme)
+    grid_str = _build_grid_overlay(WIDTH, height, theme)
 
     # ── Layer 4: Connection lines between cards ──
-    conn_str = _build_connections(n, card_width, gap)
+    row_conn = _build_connections(cols, card_width, gap)
+    conn_str = "\n".join(
+        f'  <g transform="translate(0, {r * ROW_H})">\n{row_conn}\n  </g>' if r else row_conn
+        for r in range(rows)
+    )
 
     # ── Layer 5: Title area ──
-    title_str = _build_title_area(n, WIDTH, HEIGHT, theme)
+    title_str = _build_title_area(n, WIDTH, height, theme)
 
     # ── Layer 6: Project cards ──
     cards = []
@@ -362,16 +371,17 @@ def render(projects: list, galaxy_arms: list, theme: dict) -> str:
         proj = projects[i]
         arm = galaxy_arms[card_arms[i]]
         color = card_colors[i]
-        card_x = gap + i * (card_width + gap)
-
-        cards.append(_build_project_card(i, proj, arm, color, card_width, card_x, theme))
+        card_x = gap + (i % cols) * (card_width + gap)
+        card = _build_project_card(i, proj, arm, color, card_width, card_x, theme)
+        row = i // cols
+        cards.append(f'  <g transform="translate(0, {row * ROW_H})">\n{card}\n  </g>' if row else card)
 
     cards_str = "\n".join(cards)
 
     # ── Layer 7: Global scan line ──
     scan_line = _build_scan_line(WIDTH, theme)
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}">
   <defs>
 {defs_str}
   </defs>
