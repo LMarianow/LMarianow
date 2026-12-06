@@ -144,7 +144,8 @@ class GitHubAPI:
         events_resp.raise_for_status()
         events = events_resp.json()
         commit_count = sum(
-            len(e.get("payload", {}).get("commits", []))
+            # The current events API omits "commits" (only before/head); count the push as 1.
+            len(e.get("payload", {}).get("commits", [])) or 1
             for e in events
             if e.get("type") == "PushEvent"
         )
