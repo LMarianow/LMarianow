@@ -37,7 +37,7 @@ def render(stats: dict, metrics: list, theme: dict) -> str:
         delay = f"{i * 0.3}s"
 
         cells.append(f'''    <g class="metric-cell" transform="translate({cx}, 95)">
-      <g transform="translate(-8, -30) scale(1)">
+      <g transform="translate(-8, -42) scale(1)">
         <svg viewBox="0 0 16 16" width="16" height="16" fill="{icon_color}" class="metric-icon" style="animation-delay: {delay}">
           {icon_path}
         </svg>
