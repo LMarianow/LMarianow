@@ -13,6 +13,16 @@ def render(stats: dict, metrics: list, theme: dict) -> str:
         metrics: list of metric keys to display
         theme: color palette dict
     """
+    if not metrics:
+        # No metrics — render an empty card
+        return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">
+  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="12" ry="12"
+        fill="{theme['nebula']}" stroke="{theme['star_dust']}" stroke-width="1"/>
+  <text x="30" y="38" fill="{theme['text_faint']}" font-size="11" font-family="monospace" letter-spacing="3">MISSION TELEMETRY</text>
+  <text x="{WIDTH / 2}" y="{HEIGHT / 2 + 10}" fill="{theme['text_faint']}" font-size="12"
+        font-family="monospace" text-anchor="middle" dominant-baseline="middle">No metrics configured</text>
+</svg>'''
+
     cell_width = WIDTH / len(metrics)
 
     # Build metric cells
