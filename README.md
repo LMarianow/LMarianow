@@ -37,10 +37,6 @@ Sistemas de clientes (código privado). Os detalhes de cada um estão no [portf�
 - **[SGP](https://lmariano.netlify.app/#projetos)**: SaaS multi-tenant para campanhas eleitorais, com contratos, assinatura digital e prestação de contas.
 - **[AXION](https://lmariano.netlify.app/#projetos)**: marketplace B2B de materiais de construção, com cotações, pedidos e planos de assinatura.
 
-<div align="center">
-  <img src="./assets/generated/projects-constellation.svg" width="850" alt="Projetos públicos"/>
-</div>
-
 <details>
 <summary><strong>🇺🇸 English</strong></summary>
 
