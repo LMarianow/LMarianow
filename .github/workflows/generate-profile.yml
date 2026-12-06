@@ -5,6 +5,8 @@ on:
     - cron: "0 */12 * * *"
   workflow_dispatch:
   push:
+    # Só na main: em outras branches (ex.: fila/*) o commit do SVG gerado vira conflito em todo PR.
+    branches: [main]
     paths:
       - "config.yml"
       - "generator/**"
