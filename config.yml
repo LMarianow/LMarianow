@@ -71,9 +71,17 @@ galaxy_arms:
 #   arm: 0-2                  — Which galaxy arm to associate with (index)
 #   description: "..."        — Short description shown on the card
 projects:
-  - repo: "LMarianow/portfolio_lmariano"
+  # Casos de clientes (código privado): "repo" aqui é só o rótulo do cartão; nada é buscado no GitHub.
+  # Até 3 cartões; descrição de até ~60 caracteres para caber em 2 linhas.
+  - repo: "Wise/CobraCerto"
     arm: 1
-    description: "Portfólio e currículo bilíngues: casos reais de pagamentos, multi-tenant e ERP."
+    description: "Cobrança multi-tenant com PIX, cartão e autonegociação"
+  - repo: "Sebrae/PDN"
+    arm: 0
+    description: "Rodadas de negócios B2B com vídeo e transcrição"
+  - repo: "Axion/AXION"
+    arm: 2
+    description: "Marketplace B2B de materiais com cotações e pedidos"
 
 # Theme color overrides (optional — defaults to deep space palette)
 # All values must be valid hex color codes (#RRGGBB)

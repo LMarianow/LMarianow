@@ -26,16 +26,11 @@
   <img src="./assets/generated/tech-stack.svg" width="850" alt="Stack: Front-end, Back-end e Infra"/>
 </div>
 
-### Casos
+<div align="center">
+  <a href="https://lmariano.netlify.app/#projetos"><img src="./assets/generated/projects-constellation.svg" width="850" alt="Casos: CobraCerto, PDN e AXION"/></a>
 
-Sistemas de clientes (código privado). Os detalhes de cada um estão no [portfólio](https://lmariano.netlify.app/#projetos).
-
-- **[CobraCerto](https://lmariano.netlify.app/#projetos)**: SaaS multi-tenant de cobrança, com importação de carteiras, acordos e portal de autonegociação com PIX e cartão.
-- **[PDN](https://lmariano.netlify.app/#projetos)**: plataforma nacional de negócios B2B, com salas virtuais de rodadas com vídeo, gravação e transcrição.
-- **[Semente](https://lmariano.netlify.app/#projetos)**: acompanha de ponta a ponta o programa de educação empreendedora nas escolas públicas.
-- **[Portal Pulverizações](https://lmariano.netlify.app/#projetos)**: ordens de serviço para pulverização agrícola com drones, com mapas, relatórios e fechamento financeiro.
-- **[SGP](https://lmariano.netlify.app/#projetos)**: SaaS multi-tenant para campanhas eleitorais, com contratos, assinatura digital e prestação de contas.
-- **[AXION](https://lmariano.netlify.app/#projetos)**: marketplace B2B de materiais de construção, com cotações, pedidos e planos de assinatura.
+  <p>Sistemas de clientes (código privado). Mais casos, como Semente, Portal Pulverizações e SGP, no <a href="https://lmariano.netlify.app/#projetos">portfólio</a>.</p>
+</div>
 
 <details>
 <summary><strong>🇺🇸 English</strong></summary>
