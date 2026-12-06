@@ -72,7 +72,7 @@ galaxy_arms:
 #   description: "..."        — Short description shown on the card
 projects:
   # Casos de clientes (código privado): "repo" aqui é só o rótulo do cartão; nada é buscado no GitHub.
-  # Até 3 cartões; descrição de até ~60 caracteres para caber em 2 linhas.
+  # Até 6 cartões (2 linhas de 3); descrição de até ~60 caracteres para caber em 2 linhas.
   - repo: "Wise/CobraCerto"
     arm: 1
     description: "Cobrança multi-tenant com PIX, cartão e autonegociação"
@@ -80,8 +80,17 @@ projects:
     arm: 0
     description: "Rodadas de negócios B2B com vídeo e transcrição"
   - repo: "Axion/AXION"
-    arm: 2
+    arm: 1
     description: "Marketplace B2B de materiais com cotações e pedidos"
+  - repo: "Sebrae/Semente"
+    arm: 0
+    description: "Educação empreendedora nas escolas públicas"
+  - repo: "Cliente/SGP"
+    arm: 1
+    description: "Campanhas eleitorais com contratos e assinatura digital"
+  - repo: "Cliente/Pulverizações"
+    arm: 0
+    description: "Ordens de serviço de pulverização com drones e mapas"
 
 # Theme color overrides (optional — defaults to deep space palette)
 # All values must be valid hex color codes (#RRGGBB)
@@ -118,4 +127,6 @@ languages:
     - "XSLT"
     - "MATLAB"
     - "SCSS"
+    - "TeX"
+    - "CoffeeScript"
   max_display: 6               # Maximum number of languages to show

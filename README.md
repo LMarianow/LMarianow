@@ -26,10 +26,12 @@
   <img src="./assets/generated/tech-stack.svg" width="850" alt="Stack: Front-end, Back-end e Infra"/>
 </div>
 
-<div align="center">
-  <a href="https://lmariano.netlify.app/#projetos"><img src="./assets/generated/projects-constellation.svg" width="850" alt="Casos: CobraCerto, PDN e AXION"/></a>
+<br/>
 
-  <p>Sistemas de clientes (código privado). Mais casos, como Semente, Portal Pulverizações e SGP, no <a href="https://lmariano.netlify.app/#projetos">portfólio</a>.</p>
+<div align="center">
+  <a href="https://lmariano.netlify.app/#projetos"><img src="./assets/generated/projects-constellation.svg" width="850" alt="Casos: CobraCerto, PDN, AXION, Semente, SGP e Pulverizações"/></a>
+
+  <p><sub>Sistemas de clientes (código privado). Clique para ver os detalhes no <a href="https://lmariano.netlify.app/#projetos">portfólio</a>.</sub></p>
 </div>
 
 <details>

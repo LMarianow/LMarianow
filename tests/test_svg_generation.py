@@ -84,3 +84,31 @@ class TestEdgeCases:
         svg = stats_card.render({}, [], cfg["theme"])
         assert svg.strip().startswith("<svg")
         assert svg.strip().endswith("</svg>")
+
+
+def _constelacao(qtd):
+    from generator.templates import projects_constellation
+
+    arms = [{"name": n, "color": c, "items": []} for n, c in
+            (("Front-end", "dendrite_violet"), ("Back-end", "synapse_cyan"), ("Infra", "axon_amber"))]
+    theme = {k: "#123456" for k in ("void", "nebula", "star_dust", "synapse_cyan", "dendrite_violet",
+                                    "axon_amber", "text_bright", "text_dim", "text_faint")}
+    projs = [{"repo": f"x/Caso{i}", "arm": i % 3, "description": "Descrição curta"} for i in range(qtd)]
+    return projects_constellation.render(projs, arms, theme)
+
+
+def test_constellation_six_projects_in_two_rows():
+    svg = _constelacao(6)
+    assert 'height="380"' in svg  # 220 + uma linha de 160
+    for i in range(6):
+        assert f">Caso{i}<" in svg
+    assert svg.count('transform="translate(0, 160)"') == 4  # 3 cartões + as linhas de conexão da 2ª linha
+
+
+def test_constellation_three_projects_keeps_one_row():
+    svg = _constelacao(3)
+    assert 'height="220"' in svg and 'translate(0, 160)' not in svg
+
+
+def test_constellation_caps_at_six():
+    assert ">Caso6<" not in _constelacao(8)
