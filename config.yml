@@ -15,66 +15,65 @@ username: LMarianow
 # Profile information displayed in the galaxy header
 profile:
   name: "Lucas Mariano"
-  tagline: "Full Stack Developer & Open Source Explorer"
-  company: "Wises"
-  location: "Brasília - DF - Brasil"
+  tagline: "Desenvolvedor Fullstack Sênior"
+  company: "Wise"
+  location: "Brasília/DF"
   bio: |
-    Building tools that make developers' lives easier.
-    Passionate about distributed systems, developer experience, and the open-source ecosystem.
-  philosophy: '"The best code is the code that empowers others."'
+    Back-end de sistemas transacionais: pagamentos, multi-tenant e integrações com ERP.
+    20+ sistemas entregues, programando desde 2016.
+  philosophy: ""
 
 # Social links displayed at the bottom of the profile
 social:
   email: "lmarianocarvalho@hotmail.com"
   linkedin: "lmarianoo"
-  website: "https://deluxe-trifle-ab37fa.netlify.app/"
+  website: "https://lmariano.netlify.app"
 
 # Galaxy arms represent your core focus areas
 # Each arm spirals out from the center with its own color and tech items
 # Available colors: "synapse_cyan", "dendrite_violet", "axon_amber"
+# Até 8 itens por braço, para o tech-stack.svg não sobrepor.
 galaxy_arms:
-  - name: "Frontend"
+  - name: "Front-end"
     color: "dendrite_violet"
     items:
-      - "TypeScript"
-      - "JavaScript"
-      - "React"
-      - "CSS"
       - "Next.js"
-      - "React Native"
-  - name: "Backend"
+      - "React"
+      - "TypeScript"
+      - "Tailwind CSS"
+      - "Angular"
+  - name: "Back-end"
     color: "synapse_cyan"
     items:
+      - "Laravel"
+      - "FastAPI"
+      - "Django"
+      - "Ruby on Rails"
+      - "PHP"
       - "Python"
       - "Node.js"
-      - "PHP"
-      - "Ruby"
-  - name: "DevOps"
+      - "PostgreSQL"
+  - name: "Infra"
     color: "axon_amber"
     items:
       - "Docker"
+      - "Redis"
+      - "GitLab CI"
       - "GitHub Actions"
       - "AWS"
-      - "GCP"
-      - "Linux"
-      - "Bash"
-      - "Git"
       - "Nginx"
-      - "Apache"
-      - "Ubuntu"
+      - "Linux"
+      - "Sentry"
 
 # Featured projects shown as constellation stars
-# Each project needs:
+# Os sistemas de clientes são privados; os casos ficam no README, com link para o portfólio.
 #   repo: "owner/repo-name"   — GitHub repository path
 #   arm: 0-2                  — Which galaxy arm to associate with (index)
 #   description: "..."        — Short description shown on the card
 projects:
-  - repo: "LMarianow/enterprise-backend-api"
+  - repo: "LMarianow/portfolio_lmariano"
     arm: 1
-    description: "High-performance API developed for a corporate client, featuring advanced caching."
-  - repo: "LMarianow/stealth-mobile-app"
-    arm: 0
-    description: "Mobile application focused on seamless user experience and performance."
+    description: "Portfólio e currículo bilíngues: casos reais de pagamentos, multi-tenant e ERP."
 
 # Theme color overrides (optional — defaults to deep space palette)
 # All values must be valid hex color codes (#RRGGBB)
