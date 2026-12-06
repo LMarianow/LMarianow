@@ -24,6 +24,7 @@ def test_graphql_commits_ignore_restricted_contributions():
     with patch.object(GitHubAPI, "_request", return_value=resp):
         stats = GitHubAPI("octo", token="t").fetch_stats()
     assert stats["commits"] == 2
+    assert stats["contributions"] == 5  # públicas + privadas (restricted)
 @pytest.mark.parametrize(("first_repo_stars", "expected_stars"), [(0, 7), (3, 10)])
 def test_stars_include_repositories_after_first_page(monkeypatch, first_repo_stars, expected_stars):
     api = GitHubAPI("galaxy-dev", token="test-token")
@@ -56,3 +57,10 @@ def test_stars_include_repositories_after_first_page(monkeypatch, first_repo_sta
     assert stats["stars"] == expected_stars
     assert request.call_count == 2
     assert request.call_args.kwargs["json"]["variables"]["cursor"] == "repo-100"
+
+
+def test_contributions_metric_has_label_icon_and_color():
+    from generator.utils import METRIC_COLORS, METRIC_ICONS, METRIC_LABELS
+
+    assert METRIC_LABELS["contributions"] == "Contributions"
+    assert "contributions" in METRIC_ICONS and "contributions" in METRIC_COLORS

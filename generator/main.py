@@ -14,7 +14,7 @@ from generator.svg_builder import SVGBuilder
 
 logger = logging.getLogger(__name__)
 
-DEMO_STATS = {"commits": 1847, "stars": 342, "prs": 156, "issues": 89, "repos": 42}
+DEMO_STATS = {"commits": 1847, "contributions": 2310, "stars": 342, "prs": 156, "issues": 89, "repos": 42}
 DEMO_LANGUAGES = {
     "Python": 450000,
     "TypeScript": 380000,

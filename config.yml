@@ -90,9 +90,9 @@ theme:
 
 # Stats configuration — which metrics to show on the telemetry card
 stats:
+  # "contributions" soma as privadas (trabalho em repositórios de clientes); commits e stars públicos são quase zero.
   metrics:
-    - "commits"
-    - "stars"
+    - "contributions"
     - "prs"
     - "issues"
     - "repos"
@@ -104,4 +104,10 @@ languages:
     - "CSS"
     - "Shell"
     - "Makefile"
-  max_display: 8               # Maximum number of languages to show
+    # Repositórios antigos de faculdade: não representam a stack atual.
+    - "Scala"
+    - "C"
+    - "XSLT"
+    - "MATLAB"
+    - "SCSS"
+  max_display: 6               # Maximum number of languages to show

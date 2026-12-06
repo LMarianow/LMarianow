@@ -121,6 +121,7 @@ REPO_ICON = (
 
 METRIC_ICONS = {
     "commits": COMMIT_ICON,
+    "contributions": COMMIT_ICON,
     "stars": STAR_ICON,
     "prs": PR_ICON,
     "issues": ISSUE_ICON,
@@ -129,6 +130,7 @@ METRIC_ICONS = {
 
 METRIC_LABELS = {
     "commits": "Commits",
+    "contributions": "Contributions",
     "stars": "Stars",
     "prs": "PRs",
     "issues": "Issues",
@@ -137,6 +139,7 @@ METRIC_LABELS = {
 
 METRIC_COLORS = {
     "commits": "synapse_cyan",
+    "contributions": "synapse_cyan",
     "stars": "axon_amber",
     "prs": "dendrite_violet",
     "issues": "synapse_cyan",

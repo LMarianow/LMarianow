@@ -126,6 +126,8 @@ class GitHubAPI:
 
         return {
             "commits": total_commits,
+            # Commits públicos + contribuições privadas (restricted): o que mostra trabalho em repositórios privados.
+            "contributions": total_commits + contrib["restrictedContributionsCount"],
             "stars": total_stars,
             "prs": user["pullRequests"]["totalCount"],
             "issues": user["issues"]["totalCount"],
@@ -168,6 +170,7 @@ class GitHubAPI:
 
         return {
             "commits": commit_count,
+            "contributions": commit_count,  # o REST não vê contribuições privadas
             "stars": total_stars,
             "prs": pr_count,
             "issues": issue_count,
