@@ -4,6 +4,7 @@ import pytest
 
 from generator.config import validate_config
 from generator.svg_builder import SVGBuilder
+from generator.templates import stats_card
 
 
 class TestSVGBuilder:
@@ -76,5 +77,10 @@ class TestEdgeCases:
         zero_stats = {"commits": 0, "stars": 0, "prs": 0, "issues": 0, "repos": 0}
         builder = SVGBuilder(config, zero_stats, sample_languages)
         svg = builder.render_stats_card()
+        assert svg.strip().startswith("<svg")
+        assert svg.strip().endswith("</svg>")
+
+    def test_stats_card_empty_metrics(self, cfg):
+        svg = stats_card.render({}, [], cfg["theme"])
         assert svg.strip().startswith("<svg")
         assert svg.strip().endswith("</svg>")
